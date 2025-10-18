@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachers' Day Message Card</title>
+    <script src="/_sdk/element_sdk.js"></script>
+    <style>
+                body {
+                        box-sizing: border-box;
+                        margin: 0;
+                        padding: 20px;
+                        min-height: 100%;
+                        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                        font-family: 'Georgia', serif;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                }
+
+                .card-container {
+                        perspective: 1000px;
+                        width: 100%;
+                        max-width: 500px;
+                }
+
+                .card {
+                        width: 100%;
+                        height: 600px;
+                        position: relative;
+                        transform-style: preserve-3d;
+                        transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                        cursor: pointer;
+                }
+
+                .card.flipped {
+                        transform: rotateY(180deg);
+                }
+
+                .card-face {
+                        position: absolute;
+                        width: 100%;
+                        height: 100%;
+                        backface-visibility: hidden;
+                        border-radius: 20px;
+                        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+                        overflow: hidden;
+                }
+
+                .card-front {
+                        background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                        align-items: center;
+                        text-align: center;
+                        padding: 40px;
+                }
+
+                .card-back {
+                        background: linear-gradient(45deg, #a8edea 0%, #fed6e3 100%);
+                        transform: rotateY(180deg);
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between;
+                        padding: 40px;
+                }
+
+                .main-title {
+                        font-size: 2.5rem;
+                        font-weight: bold;
+                        color: #2d3748;
+                        margin-bottom: 20px;
+                        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+                        animation: titleGlow 2s ease-in-out infinite alternate;
+                }
+
+                @keyframes titleGlow {
+                        from { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); }
+                        to { text-shadow: 2px 2px 20px rgba(255, 255, 255, 0.5); }
+                }
+
+                .apple-icon {
+                        font-size: 4rem;
+                        margin: 20px 0;
+                        animation: bounce 2s infinite;
+                }
+
+                @keyframes bounce {
+                        0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+                        40% { transform: translateY(-10px); }
+                        60% { transform: translateY(-5px); }
+                }
+
+                .flip-instruction {
+                        font-size: 1rem;
+                        color: #4a5568;
+                        margin-top: 20px;
+                        opacity: 0.8;
+                        animation: pulse 2s infinite;
+                }
+
+                @keyframes pulse {
+                        0%, 100% { opacity: 0.8; }
+                        50% { opacity: 1; }
+                }
+
+                .teacher-name {
+                        font-size: 1.8rem;
+                        font-weight: bold;
+                        color: #2d3748;
+                        margin-bottom: 30px;
+                        text-align: center;
+                }
+
+                .message-content {
+                        flex-grow: 1;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                }
+
+                .personal-message {
+                        font-size: 1.2rem;
+                        line-height: 1.6;
+                        color: #4a5568;
+                        text-align: center;
+                        margin-bottom: 30px;
+                        font-style: italic;
+                }
+
+                .student-signature {
+                        font-size: 1.1rem;
+                        color: #2d3748;
+                        text-align: right;
+                        font-weight: 500;
+                }
+
+                .decorative-elements {
+                        position: absolute;
+                        width: 100%;
+                        height: 100%;
+                        pointer-events: none;
+                }
+
+                .star {
+                        position: absolute;
+                        color: #ffd700;
+                        animation: twinkle 3s infinite;
+                }
+
+                .star:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+                .star:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+                .star:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 2s; }
+                .star:nth-child(4) { bottom: 15%; right: 10%; animation-delay: 0.5s; }
+
+                @keyframes twinkle {
+                        0%, 100% { opacity: 0.3; transform: scale(1); }
+                        50% { opacity: 1; transform: scale(1.2); }
+                }
+
+                .heart {
+                        position: absolute;
+                        color: #ff6b6b;
+                        animation: heartbeat 2s infinite;
+                }
+
+                .heart:nth-child(5) { top: 30%; left: 5%; animation-delay: 0s; }
+                .heart:nth-child(6) { top: 60%; right: 8%; animation-delay: 1s; }
+
+                @keyframes heartbeat {
+                        0%, 100% { transform: scale(1); }
+                        50% { transform: scale(1.1); }
+                }
+
+                .book {
+                        position: absolute;
+                        color: #4299e1;
+                        animation: float 4s ease-in-out infinite;
+                }
+
+                .book:nth-child(7) { bottom: 30%; left: 8%; animation-delay: 0s; }
+                .book:nth-child(8) { top: 40%; right: 5%; animation-delay: 2s; }
+
+                @keyframes float {
+                        0%, 100% { transform: translateY(0px); }
+                        50% { transform: translateY(-10px); }
+                }
+
+                .teacher-photo {
+                        width: 120px;
+                        height: 120px;
+                        border-radius: 50%;
+                        object-fit: cover;
+                        border: 4px solid #fff;
+                        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+                        margin: 20px 0;
+                        display: none;
+                }
+
+                .teacher-photo.visible {
+                        display: block;
+                }
+
+                .music-controls {
+                        position: absolute;
+                        top: 20px;
+                        right: 20px;
+                        z-index: 10;
+                }
+
+                .music-button {
+                        background: rgba(255, 255, 255, 0.9);
+                        border: none;
+                        border-radius: 50%;
+                        width: 50px;
+                        height: 50px;
+                        font-size: 1.5rem;
+                        cursor: pointer;
+                        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                        transition: all 0.3s ease;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                }
+
+                .music-button:hover {
+                        background: rgba(255, 255, 255, 1);
+                        transform: scale(1.1);
+                }
+
+                .music-button.playing {
+                        background: rgba(76, 175, 80, 0.9);
+                        color: white;
+                }
+
+                .upload-section {
+                        margin: 20px 0;
+                        text-align: center;
+                }
+
+                .upload-button {
+                        background: rgba(255, 255, 255, 0.9);
+                        border: 2px dashed #4a5568;
+                        border-radius: 10px;
+                        padding: 20px;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        display: inline-block;
+                        margin: 10px;
+                }
+
+                .upload-button:hover {
+                        background: rgba(255, 255, 255, 1);
+                        border-color: #2d3748;
+                }
+
+                .upload-button input {
+                        display: none;
+                }
+
+                .upload-text {
+                        font-size: 0.9rem;
+                        color: #4a5568;
+                        margin-top: 5px;
+                }
+
+                @media (max-width: 600px) {
+                        body {
+                                padding: 10px;
+                        }
+                        
+                        .card {
+                                height: 500px;
+                        }
+                        
+                        .card-front, .card-back {
+                                padding: 30px;
+                        }
+                        
+                        .main-title {
+                                font-size: 2rem;
+                        }
+                        
+                        .apple-icon {
+                                font-size: 3rem;
+                        }
+                        
+                        .teacher-name {
+                                font-size: 1.5rem;
+                        }
+                        
+                        .personal-message {
+                                font-size: 1rem;
+                        }
+                }
+        </style>
+    <style>@view-transition { navigation: auto; }</style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+    <main class="card-container">
+     <div class="music-controls"><button class="music-button" id="musicButton" title="Play/Pause Music">🎵</button>
+     </div>
+     <audio id="backgroundMusic" loop></audio>
+     <div class="card" id="messageCard">
+        <div class="card-face card-front">
+         <div class="decorative-elements">
+            <div class="star">
+             ⭐
+            </div>
+            <div class="star">
+             ✨
+            </div>
+            <div class="star">
+             ⭐
+            </div>
+            <div class="star">
+             ✨
+            </div>
+            <div class="heart">
+             💖
+            </div>
+            <div class="heart">
+             💝
+            </div>
+            <div class="book">
+             📚
+            </div>
+            <div class="book">
+             📖
+            </div>
+         </div>
+         <h1 class="main-title" id="mainTitle">Happy Teachers' Day!</h1><img class="teacher-photo" id="teacherPhoto" alt="Teacher's Photo">
+         <div class="apple-icon">
+            🍎
+         </div>
+         <div class="upload-section"><label class="upload-button"> <input type="file" id="imageUpload" accept="image/*"> 📷 Add Teacher's Photo 
+             <div class="upload-text">
+                Click to upload image
+             </div></label> <label class="upload-button"> <input type="file" id="musicUpload" accept="audio/*"> 🎵 Add Background Music 
+             <div class="upload-text">
+                Click to upload audio
+             </div></label>
+         </div>
+         <p class="flip-instruction">Click to open your card</p>
+        </div>
+        <div class="card-face card-back">
+         <div class="decorative-elements">
+            <div class="star">
+             ⭐
+            </div>
+            <div class="star">
+             ✨
+            </div>
+            <div class="star">
+             ⭐
+            </div>
+            <div class="star">
+             ✨
+            </div>
+            <div class="heart">
+             💖
+            </div>
+            <div class="heart">
+             💝
+            </div>
+         </div>
+         <h2 class="teacher-name" id="teacherName">Dear Teacher</h2><img class="teacher-photo" id="teacherPhotoBack" alt="Teacher's Photo">
+         <div class="message-content">
+            <p class="personal-message" id="personalMessage">Thank you for being an amazing teacher! Your dedication, patience, and wisdom have made such a positive impact on our lives. You inspire us to learn, grow, and become better versions of ourselves every day.</p>
+         </div>
+         <p class="student-signature" id="studentName">With gratitude, Your Student</p>
+        </div>
+     </div>
+    </main>
+    <script>
+                // Default configuration
+                const defaultConfig = {
+                        main_title: "Happy Teachers' Day!",
+                        teacher_name: "Dear Teacher",
+                        personal_message: "Thank you for being an amazing teacher! Your dedication, patience, and wisdom have made such a positive impact on our lives. You inspire us to learn, grow, and become better versions of ourselves every day.",
+                        student_name: "With gratitude, Your Student",
+                        image_url: "",
+                        primary_color: "#ff9a9e",
+                        secondary_color: "#a8edea",
+                        text_color: "#2d3748",
+                        font_family: "Georgia",
+                        font_size: 16
+                };
+
+                // Media handling variables
+                let currentMusic = null;
+                let isPlaying = false;
+
+                // Card flip functionality
+                const card = document.getElementById('messageCard');
+                let isFlipped = false;
+
+                card.addEventListener('click', (e) => {
+                        // Don't flip if clicking on upload buttons or music controls
+                        if (e.target.closest('.upload-button') || e.target.closest('.music-controls')) {
+                                return;
+                        }
+                        isFlipped = !isFlipped;
+                        card.classList.toggle('flipped', isFlipped);
+                });
+
+                // Image upload functionality
+                const imageUpload = document.getElementById('imageUpload');
+                const teacherPhoto = document.getElementById('teacherPhoto');
+                const teacherPhotoBack = document.getElementById('teacherPhotoBack');
+
+                imageUpload.addEventListener('change', (e) => {
+                        const file = e.target.files[0];
+                        if (file) {
+                                const reader = new FileReader();
+                                reader.onload = (e) => {
+                                        const imageUrl = e.target.result;
+                                        teacherPhoto.src = imageUrl;
+                                        teacherPhotoBack.src = imageUrl;
+                                        teacherPhoto.classList.add('visible');
+                                        teacherPhotoBack.classList.add('visible');
+                                        
+                                        if (window.elementSdk) {
+                                                window.elementSdk.setConfig({ image_url: imageUrl });
+                                        }
+                                };
+                                reader.readAsDataURL(file);
+                        }
+                });
+
+                // Music upload functionality
+                const musicUpload = document.getElementById('musicUpload');
+                const backgroundMusic = document.getElementById('backgroundMusic');
+                const musicButton = document.getElementById('musicButton');
+
+                musicUpload.addEventListener('change', (e) => {
+                        const file = e.target.files[0];
+                        if (file) {
+                                const reader = new FileReader();
+                                reader.onload = (e) => {
+                                        backgroundMusic.src = e.target.result;
+                                        currentMusic = backgroundMusic;
+                                        musicButton.style.display = 'flex';
+                                };
+                                reader.readAsDataURL(file);
+                        }
+                });
+
+                // Music control functionality
+                musicButton.addEventListener('click', () => {
+                        if (currentMusic) {
+                                if (isPlaying) {
+                                        currentMusic.pause();
+                                        musicButton.textContent = '🎵';
+                                        musicButton.classList.remove('playing');
+                                        isPlaying = false;
+                                } else {
+                                        currentMusic.play().catch(e => {
+                                                console.log('Audio play failed:', e);
+                                                // Show user-friendly message
+                                                musicButton.textContent = '❌';
+                                                setTimeout(() => {
+                                                        musicButton.textContent = '🎵';
+                                                }, 2000);
+                                        });
+                                        musicButton.textContent = '⏸️';
+                                        musicButton.classList.add('playing');
+                                        isPlaying = true;
+                                }
+                        }
+                });
+
+                // Hide music button initially
+                musicButton.style.display = 'none';
+
+                // Render function to update the UI based on config
+                async function render(config) {
+                        const mainTitle = document.getElementById('mainTitle');
+                        const teacherName = document.getElementById('teacherName');
+                        const personalMessage = document.getElementById('personalMessage');
+                        const studentName = document.getElementById('studentName');
+
+                        // Update text content
+                        mainTitle.textContent = config.main_title || defaultConfig.main_title;
+                        teacherName.textContent = config.teacher_name || defaultConfig.teacher_name;
+                        personalMessage.textContent = config.personal_message || defaultConfig.personal_message;
+                        studentName.textContent = config.student_name || defaultConfig.student_name;
+
+                        // Update image
+                        const imageUrl = config.image_url || defaultConfig.image_url;
+                        if (imageUrl) {
+                                teacherPhoto.src = imageUrl;
+                                teacherPhotoBack.src = imageUrl;
+                                teacherPhoto.classList.add('visible');
+                                teacherPhotoBack.classList.add('visible');
+                        } else {
+                                teacherPhoto.classList.remove('visible');
+                                teacherPhotoBack.classList.remove('visible');
+                        }
+
+                        // Update colors
+                        const primaryColor = config.primary_color || defaultConfig.primary_color;
+                        const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+                        const textColor = config.text_color || defaultConfig.text_color;
+
+                        // Update font
+                        const fontFamily = config.font_family || defaultConfig.font_family;
+                        const fontSize = config.font_size || defaultConfig.font_size;
+
+                        document.body.style.fontFamily = `${fontFamily}, serif`;
+                        
+                        // Apply font sizes proportionally
+                        mainTitle.style.fontSize = `${fontSize * 2.5 / 16}rem`;
+                        teacherName.style.fontSize = `${fontSize * 1.8 / 16}rem`;
+                        personalMessage.style.fontSize = `${fontSize * 1.2 / 16}rem`;
+                        studentName.style.fontSize = `${fontSize * 1.1 / 16}rem`;
+
+                        // Apply colors
+                        const cardFront = document.querySelector('.card-front');
+                        const cardBack = document.querySelector('.card-back');
+                        
+                        cardFront.style.background = `linear-gradient(45deg, ${primaryColor} 0%, #fecfef 50%, #fecfef 100%)`;
+                        cardBack.style.background = `linear-gradient(45deg, ${secondaryColor} 0%, #fed6e3 100%)`;
+                        
+                        mainTitle.style.color = textColor;
+                        teacherName.style.color = textColor;
+                        personalMessage.style.color = textColor;
+                        studentName.style.color = textColor;
+                }
+
+                // Capabilities mapping
+                function mapToCapabilities(config) {
+                        return {
+                                recolorables: [
+                                        {
+                                                get: () => config.primary_color || defaultConfig.primary_color,
+                                                set: (value) => {
+                                                        if (window.elementSdk) {
+                                                                window.elementSdk.setConfig({ primary_color: value });
+                                                        }
+                                                }
+                                        },
+                                        {
+                                                get: () => config.secondary_color || defaultConfig.secondary_color,
+                                                set: (value) => {
+                                                        if (window.elementSdk) {
+                                                                window.elementSdk.setConfig({ secondary_color: value });
+                                                        }
+                                                }
+                                        },
+                                        {
+                                                get: () => config.text_color || defaultConfig.text_color,
+                                                set: (value) => {
+                                                        if (window.elementSdk) {
+                                                                window.elementSdk.setConfig({ text_color: value });
+                                                        }
+                                                }
+                                        }
+                                ],
+                                borderables: [],
+                                fontEditable: {
+                                        get: () => config.font_family || defaultConfig.font_family,
+                                        set: (value) => {
+                                                if (window.elementSdk) {
+                                                        window.elementSdk.setConfig({ font_family: value });
+                                                }
+                                        }
+                                },
+                                fontSizeable: {
+                                        get: () => config.font_size || defaultConfig.font_size,
+                                        set: (value) => {
+                                                if (window.elementSdk) {
+                                                        window.elementSdk.setConfig({ font_size: value });
+                                                }
+                                        }
+                                }
+                        };
+                }
+
+                // Edit panel values mapping
+                function mapToEditPanelValues(config) {
+                        return new Map([
+                                ["main_title", config.main_title || defaultConfig.main_title],
+                                ["teacher_name", config.teacher_name || defaultConfig.teacher_name],
+                                ["personal_message", config.personal_message || defaultConfig.personal_message],
+                                ["student_name", config.student_name || defaultConfig.student_name],
+                                ["image_url", config.image_url || defaultConfig.image_url]
+                        ]);
+                }
+
+                // Initialize the Element SDK
+                if (window.elementSdk) {
+                        window.elementSdk.init({
+                                defaultConfig,
+                                render,
+                                mapToCapabilities,
+                                mapToEditPanelValues
+                        });
+                }
+
+                // Initial render
+                render(defaultConfig);
+        </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99040e24434bdb1f',t:'MTc2MDc0ODc3MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
